@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0c06" />
+  <meta name="description" content="Premium South African Lotto quick pick generator with history, copy, and PWA support." />
+  <title>SA Lotto Quick Pick</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-badge">Premium Quick Pick</div>
+      <h1>SA Lotto Number Generator</h1>
+      <p>Generate polished quick picks for Lotto, Lotto Plus 1, and Lotto Plus 2.</p>
+    </header>
+
+    <main class="grid">
+      <section class="card controls-card">
+        <h2>Generate Numbers</h2>
+        <form id="generator-form" class="controls">
+          <label>
+            Draw Type
+            <select id="draw-type" name="drawType">
+              <option value="Lotto">Lotto</option>
+              <option value="Lotto Plus 1">Lotto Plus 1</option>
+              <option value="Lotto Plus 2">Lotto Plus 2</option>
+            </select>
+          </label>
+
+          <label>
+            Number of Sets
+            <input id="set-count" name="setCount" type="number" min="1" max="10" value="3" />
+          </label>
+
+          <div class="button-row">
+            <button type="submit" class="btn btn-primary">Generate Quick Picks</button>
+            <button type="button" id="clear-results" class="btn btn-secondary">Clear Results</button>
+          </div>
+        </form>
+
+        <div class="install-panel" id="install-panel" hidden>
+          <div>
+            <strong>Install App</strong>
+            <p>Add this app to your phone or desktop for fast offline access.</p>
+          </div>
+          <button id="install-btn" class="btn btn-accent" type="button">Install</button>
+        </div>
+      </section>
+
+      <section class="card results-card">
+        <div class="section-head">
+          <h2>Latest Quick Picks</h2>
+          <button type="button" id="copy-all-btn" class="btn btn-secondary" disabled>Copy All</button>
+        </div>
+        <div id="results-empty" class="empty-state">No numbers generated yet.</div>
+        <div id="results-list" class="results-list" aria-live="polite"></div>
+      </section>
+
+      <section class="card history-card">
+        <div class="section-head">
+          <h2>Quick Pick History</h2>
+          <button type="button" id="clear-history-btn" class="btn btn-secondary" disabled>Clear History</button>
+        </div>
+        <div id="history-empty" class="empty-state">Your recent quick picks will appear here.</div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="set-template">
+    <article class="number-set">
+      <div>
+        <p class="set-label"></p>
+        <div class="balls"></div>
+      </div>
+      <button type="button" class="btn btn-small btn-secondary copy-set-btn">Copy</button>
+    </article>
+  </template>
+
+  <template id="history-template">
+    <article class="history-item">
+      <div>
+        <p class="history-meta"></p>
+        <p class="history-numbers"></p>
+      </div>
+      <button type="button" class="btn btn-small btn-secondary history-copy-btn">Copy</button>
+    </article>
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
